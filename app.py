@@ -6,11 +6,10 @@ Sistemas Dinamicos UV. No incluye la introduccion ni la biblioteca de conceptos.
 
 import os
 
-from dash import Dash, html
 import dash_bootstrap_components as dbc
+from dash import Dash, html
 
 from pages import depredador_presa
-
 
 # Dash carga automaticamente los estilos existentes en assets/.
 app = Dash(
