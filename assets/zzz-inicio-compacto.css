@@ -1,0 +1,507 @@
+/* =============================================================
+   INICIO / OPCION 2 - portada compacta de Sistemas Dinamicos UV
+   Este archivo se carga al final de assets/ (prefijo zzz-).
+   No modifica la distribucion de las paginas de laboratorio.
+   ============================================================= */
+
+/* Las preguntas ahora son una tarjeta propia, fuera del hero. */
+.sd-intro-central {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.sd-intro-central .sd-portada-preguntas {
+    margin: 0;
+    padding: 14px;
+    border: 1.5px solid var(--sd-borde-violeta);
+    border-radius: var(--sd-radio);
+}
+
+.sd-intro-central .sd-portada-preguntas .sd-info-titulo {
+    margin-bottom: 9px;
+}
+
+.sd-intro-derecha {
+    grid-template-rows: auto auto;
+}
+
+/* Lista informativa de Inicio: cuatro pasos sin apariencia de botones. */
+.sd-intro-central .sd-portada-preguntas-grid {
+    gap: 8px;
+}
+
+.sd-intro-central .sd-portada-pregunta {
+    min-height: 30px;
+    gap: 10px;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+}
+
+.sd-intro-central .sd-portada-pregunta span {
+    flex: 0 0 28px;
+    width: 28px;
+    min-height: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sd-lavanda);
+    color: var(--sd-violeta);
+    font-size: 0.83rem;
+    font-weight: 800;
+}
+
+.sd-intro-central .sd-portada-pregunta p {
+    font-size: 0.89rem;
+    line-height: 1.3;
+}
+
+/* Solo en Inicio y en escritorio con tres columnas visibles. */
+@media (min-width: 1250px) {
+    .sd-layout:has(.sd-intro) {
+        grid-template-columns: minmax(300px, 27%) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 16px;
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-contenido {
+        display: flex;
+        min-width: 0;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios {
+        gap: 8px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios-titulo {
+        margin: 0 0 2px;
+        font-size: 1.27rem;
+        line-height: 1.25;
+    }
+
+    /* Ajuste exclusivo de los 4 accesos de la portada. */
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-card {
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        height: clamp(112px, 15.5vh, 132px);
+        min-height: 0;
+        padding: 8px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-dibujo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 116px;
+        min-height: 0;
+        padding: 2px;
+        object-fit: contain;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-textos {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-titulo,
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-textos> :first-child {
+        font-size: 1.11rem;
+        line-height: 1.2;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-detalle,
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-textos> :nth-child(2):not(.sd-lab-explorar) {
+        font-size: 0.97rem;
+        line-height: 1.25;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-explorar {
+        display: inline-flex;
+        align-self: flex-end;
+        margin: 6px 0 0;
+        padding: 5px 10px;
+        font-size: 0.93rem;
+    }
+
+    /* Centro y derecha comparten una altura y quedan alineados. */
+    .sd-layout:has(.sd-intro) .sd-intro {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-intro-central {
+        display: grid;
+        grid-template-rows: minmax(0, 1.68fr) minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-central {
+        min-height: 0;
+        padding: 14px 17px;
+        overflow: hidden;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-titulo {
+        margin: 7px 0 6px;
+        font-size: clamp(1.55rem, 1.85vw, 2.0rem);
+        line-height: 1.13;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-descripcion {
+        font-size: 0.94rem;
+        line-height: 1.34;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-ilustracion {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 310px;
+        max-height: 180px;
+        min-height: 0;
+        margin: 7px auto 0;
+        object-fit: contain;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-preguntas {
+        min-height: 0;
+        padding: 12px 14px;
+        overflow: hidden;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-preguntas .sd-info-titulo {
+        margin-bottom: 8px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-preguntas-grid {
+        gap: 8px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-pregunta {
+        min-height: 30px;
+        gap: 10px;
+        padding: 2px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        cursor: default;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-pregunta span {
+        flex: 0 0 28px;
+        width: 28px;
+        min-height: 28px;
+        height: 28px;
+        border-radius: 50%;
+        font-size: 0.83rem;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-pregunta p {
+        font-size: 0.89rem;
+        line-height: 1.2;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-intro-derecha {
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        min-height: 0;
+        align-content: stretch;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-info-card {
+        min-height: 0;
+        gap: 6px;
+        justify-content: space-between;
+        padding: 12px 15px;
+        overflow: hidden;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-info-card p,
+    .sd-layout:has(.sd-intro) .sd-pasos li {
+        font-size: 0.92rem;
+        line-height: 1.35;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-pasos li {
+        margin: 4px 0;
+        gap: 9px;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-info-ilustracion {
+        width: 100%;
+        max-width: 280px;
+        max-height: 78px;
+        min-height: 0;
+        margin: 0 auto;
+        object-fit: contain;
+    }
+
+    /* El footer compartido sigue intacto en las otras paginas. */
+    .sd-app:has(.sd-intro) .sd-footer {
+        margin-top: 3px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+}
+
+/* En pantallas medianas y celulares: no forzar un alto fijo.
+   Se conserva el scroll natural para evitar cortes de contenido. */
+@media (max-width: 1249px) {
+    .sd-intro-central {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sd-intro-central .sd-portada-preguntas {
+        overflow: visible;
+    }
+}
+
+
+/* =============================================================
+   PALETA NEUTRA DE INICIO - azul pizarra / azul acero
+   Regla de alcance: solamente cuando Introduccion esta visible.
+   No modifica :root, la distribucion ni las paginas de laboratorio.
+   ============================================================= */
+
+/* La identidad general es neutra; las tarjetas conservan sus acentos. */
+.sd-app:has(.sd-intro) {
+    background: #F4F6F8;
+}
+
+.sd-app:has(.sd-intro) .sd-encabezado {
+    background: #FFFFFF;
+    border-bottom-color: #DCE4ED;
+    box-shadow: 0 3px 12px rgba(11, 35, 69, 0.04);
+}
+
+.sd-app:has(.sd-intro) .sd-titulo-app,
+.sd-layout:has(.sd-intro) .sd-laboratorios-titulo,
+.sd-intro .sd-portada-titulo,
+.sd-intro .sd-info-titulo {
+    color: #0B2345;
+}
+
+/* La biblioteca es un boton de contorno, Inicio es azul solido. */
+.sd-app:has(.sd-intro) .sd-conceptos-control .sd-consultar-boton {
+    color: #0B2345;
+    background: #FFFFFF;
+    border-color: #B2C6DA;
+}
+
+.sd-app:has(.sd-intro) .sd-conceptos-control .sd-consultar-boton:hover {
+    background: #F2F6FB;
+}
+
+.sd-app:has(.sd-intro) .sd-inicio {
+    color: #315E8D;
+    background: #E9F0F7;
+    border-color: #C7D6E6;
+}
+
+.sd-app:has(.sd-intro) .sd-inicio:hover {
+    background: #DDEAF7;
+}
+
+.sd-app:has(.sd-intro) .sd-inicio.activo {
+    color: #FFFFFF;
+    background: #355F89;
+    border-color: #355F89;
+}
+
+/* Bordes y textos de las cuatro tarjetas informativas de Inicio. */
+.sd-intro .sd-tarjeta {
+    color: #26394D;
+    background: #FFFFFF;
+    border-color: #CCD8E5;
+    box-shadow: 0 5px 17px rgba(11, 35, 69, 0.055);
+}
+
+.sd-intro .sd-portada-descripcion,
+.sd-intro .sd-info-card p,
+.sd-intro .sd-portada-pregunta p,
+.sd-intro .sd-pasos li {
+    color: #52677E;
+}
+
+.sd-intro .sd-sobretitulo {
+    color: #315E8D;
+    background: #E4EEF8;
+}
+
+.sd-intro-central .sd-portada-preguntas {
+    border-color: #CCD8E5;
+}
+
+.sd-intro-central .sd-portada-pregunta span {
+    color: #315E8D;
+    background: #E4EEF8;
+}
+
+.sd-intro .sd-info-matematica .sd-formula {
+    color: #0B2345;
+    background: #E4EEF8;
+}
+
+.sd-intro .sd-pasos li::before {
+    color: #FFFFFF;
+    background: #3D6FA0;
+}
+
+/* Las cuatro tarjetas identifican cada laboratorio, no el tema global. */
+.sd-layout:has(.sd-intro) .sd-lab-card .sd-lab-titulo {
+    color: #0B2345;
+}
+
+.sd-layout:has(.sd-intro) .sd-lab-card .sd-lab-detalle {
+    color: #52677E;
+}
+
+/* Footer neutro solo en la portada. */
+.sd-app:has(.sd-intro) .sd-footer {
+    border-top-color: #D9E1EA;
+}
+
+.sd-app:has(.sd-intro) .sd-footer-titulo,
+.sd-app:has(.sd-intro) .sd-footer-subtitulo {
+    color: #0B2345;
+}
+
+.sd-app:has(.sd-intro) .sd-footer-texto {
+    color: #52677E;
+}
+
+.sd-app:has(.sd-intro) .sd-footer-anio {
+    color: #3D6FA0;
+}
+
+/* =============================================================
+   PERFILES DE LOS LABORATORIOS - SOLO PORTADA
+   Los subtitulos anticipan el enfoque de cada laboratorio.
+   El agrupamiento no afecta los IDs de navegacion ni las paginas.
+   ============================================================= */
+
+.sd-layout:has(.sd-intro) .sd-laboratorios-grupos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.sd-layout:has(.sd-intro) .sd-lab-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.sd-layout:has(.sd-intro) .sd-lab-grupo-titulo {
+    margin: 0;
+    padding: 0 0 0 10px;
+    color: #3B5877;
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.075em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+/* En escritorio la ultima tarjeta termina al mismo nivel que
+   las tarjetas inferiores de las columnas central y derecha. */
+@media (min-width: 1250px) {
+    .sd-layout:has(.sd-intro) .sd-laboratorios {
+        align-self: stretch;
+        height: 100%;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios-grupos {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(12px, 2.5vh, 24px);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-lab-grupo {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        align-content: stretch;
+        gap: 6px;
+        min-height: 0;
+    }
+
+    .sd-layout:has(.sd-intro) .sd-lab-grupo-doble {
+        grid-template-rows: auto repeat(2, minmax(0, 1fr));
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-card {
+        height: 100%;
+        min-height: 105px;
+    }
+}
+
+/* =============================================================
+   PORTADA EN PANTALLA COMPLETA (F11) - ALTURA ADAPTABLE
+   Solo Introduccion en escritorio de tres columnas.
+
+   La altura se distribuye entre las tarjetas sin recortar texto.
+   Si la pantalla es demasiado pequena, se conserva el scroll
+   natural en lugar de ocultar contenido.
+   No altera el header, los laboratorios ni el estilo del footer.
+   ============================================================= */
+@media (min-width: 1250px) {
+    .sd-app:has(.sd-intro) {
+        min-height: 100vh;
+        /* Respaldo para navegadores antiguos. */
+        min-height: 100dvh;
+    }
+
+    .sd-layout:has(.sd-intro) {
+        min-height: 0;
+        padding-top: clamp(8px, 1.2dvh, 12px);
+        padding-bottom: clamp(4px, 0.7dvh, 8px);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios-grupos {
+        gap: clamp(8px, 1.5dvh, 16px);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-lab-grupo {
+        gap: clamp(4px, 0.7dvh, 6px);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-card {
+        min-height: clamp(92px, 12.8dvh, 105px);
+        padding: clamp(5px, 0.9dvh, 8px);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-laboratorios .sd-lab-dibujo {
+        max-height: min(116px, 12.5dvh);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-portada-ilustracion {
+        max-height: min(180px, 22dvh);
+    }
+
+    .sd-layout:has(.sd-intro) .sd-info-ilustracion {
+        max-height: min(78px, 9.5dvh);
+    }
+}

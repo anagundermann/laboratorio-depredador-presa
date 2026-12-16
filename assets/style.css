@@ -1,0 +1,798 @@
+/* ==========================================================
+   SISTEMAS DINAMICOS UV — ESTILOS GENERALES
+   Disenado a 100 % de zoom del navegador.
+   Las tarjetas de navegacion se editan en zz-laboratorios.css.
+   Los conceptos se editan en zz-conceptos.css.
+   ========================================================== */
+
+/* 1. PALETA Y TIPOGRAFIA */
+:root {
+    --sd-fondo: #FFFFFF;
+    --sd-blanco: #FFFFFF;
+    --sd-indigo: #1E1B4B;
+    --sd-violeta: #7C3AED;
+    --sd-azul: #3B82F6;
+    --sd-turquesa: #14B8A6;
+    --sd-rosa: #EC4899;
+    --sd-ambar: #F5B83D;
+    --sd-lavanda: #F3EDFF;
+    --sd-azul-suave: #EAF2FF;
+    --sd-turquesa-suave: #E5FAF6;
+    --sd-rosa-suave: #FCEAF3;
+    --sd-ambar-suave: #FFF2D8;
+    --sd-texto: #29254D;
+    --sd-secundario: #625E7C;
+    --sd-borde: #E7E1F4;
+    --sd-borde-violeta: #D9C8FF;
+    --sd-radio: 16px;
+    --sd-sombra: 0 6px 20px rgba(30, 27, 75, 0.07);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--sd-fondo);
+    color: var(--sd-texto);
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.sd-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 2. ENCABEZADO — escala compacta y consistente */
+/* Encabezado fijo al desplazarse, sin superponer el contenido. */
+.sd-encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    padding: 12px clamp(16px, 1.8vw, 32px);
+    background: var(--sd-blanco);
+    border-bottom: 1px solid #DCE4ED;
+    box-shadow: 0 3px 12px rgba(11, 35, 69, 0.04);
+    overflow: visible;
+}
+
+.sd-marca {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+}
+
+.sd-marca-etiqueta {
+    color: var(--sd-violeta);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.025em;
+}
+
+.sd-titulo-app {
+    margin: 0;
+    color: #0B2345;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.sd-acciones-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-left: auto;
+}
+
+.sd-inicio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 7px 12px;
+    color: var(--sd-violeta);
+    background: var(--sd-lavanda);
+    border: 1px solid var(--sd-borde-violeta);
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 650;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sd-inicio:hover {
+    background: #EDE2FF;
+}
+
+/* ----------------------------------------------------------
+   ENCABEZADO GLOBAL: azul pizarra en las cinco paginas.
+   Selectores exclusivos del header compartido.
+   NO cambian los botones .sd-inicio internos del laboratorio SIR.
+   ---------------------------------------------------------- */
+
+/* Biblioteca matematica: boton blanco con borde azul grisaceo. */
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton {
+    color: #0B2345;
+    background: #FFFFFF;
+    border-color: #B2C6DA;
+}
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton:hover {
+    background: #F2F6FB;
+}
+
+/* Inicio: mismo azul solido en portada y en todos los laboratorios. */
+/* Inicio: azul suave en todas las paginas */
+
+.sd-encabezado #sd-ir-inicio,
+.sd-encabezado #sd-ir-inicio.activo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #285789;
+    background: #E8F1FB;
+    border: 1px solid #C9DEF4;
+    border-radius: 12px;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.sd-encabezado #sd-ir-inicio:hover,
+.sd-encabezado #sd-ir-inicio.activo:hover {
+    color: #204A76;
+    background: #D9E9FA;
+    border-color: #A9C9ED;
+}
+
+.sd-encabezado #sd-ir-inicio:focus-visible {
+    outline: 3px solid #8CB6DD;
+    outline-offset: 2px;
+}
+
+/* 3. DISTRIBUCION — una columna lateral de tamano intermedio */
+.sd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+    padding: 16px clamp(16px, 1.8vw, 32px);
+}
+
+
+/* LABORATORIOS: CONTENIDO A TODO EL ANCHO */
+
+.sd-layout.sd-layout-laboratorio {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sd-layout.sd-layout-laboratorio .sd-laboratorios {
+    display: none;
+}
+
+.sd-layout.sd-layout-laboratorio .sd-contenido {
+    width: 100%;
+}
+
+
+.sd-contenido {
+    min-width: 0;
+}
+
+.sd-laboratorios {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sd-laboratorios-titulo {
+    margin: 0 0 2px;
+    color: var(--sd-indigo);
+    font-size: 1.30rem;
+    font-weight: 800;
+}
+
+/* 4. TARJETAS Y GRILLAS COMPARTIDAS */
+.sd-tarjeta {
+    min-width: 0;
+    padding: clamp(14px, 1.1vw, 20px);
+    background: var(--sd-blanco);
+    border: 1.5px solid var(--sd-borde-violeta);
+    border-radius: var(--sd-radio);
+    box-shadow: var(--sd-sombra);
+}
+
+.sd-tarjeta-grafico {
+    overflow: hidden;
+}
+
+.sd-tarjeta-resultado {
+    border-color: var(--sd-azul);
+}
+
+.sd-tarjeta-matematica {
+    border-color: var(--sd-violeta);
+}
+
+.sd-tarjeta-controles {
+    border-color: var(--sd-borde);
+}
+
+.sd-tarjeta-explicacion {
+    border-color: var(--sd-turquesa);
+}
+
+.sd-tarjeta-compacta {
+    padding: 14px;
+}
+
+.sd-tarjeta-acento {
+    border-color: var(--sd-rosa);
+}
+
+.sd-grid {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sd-grid-dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sd-grid-tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sd-titulo-seccion {
+    color: var(--sd-indigo);
+    font-size: 1.4rem;
+    font-weight: 750;
+}
+
+.sd-titulo-tarjeta {
+    color: var(--sd-indigo);
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.sd-contenedor-grafico {
+    width: 100%;
+    min-width: 0;
+}
+
+.sd-formula {
+    padding: 8px;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.sd-formula p {
+    margin: 0;
+}
+
+.sd-vacia h2 {
+    color: var(--sd-indigo);
+    font-size: 1.65rem;
+}
+
+.sd-vacia p {
+    color: var(--sd-secundario);
+}
+
+/* 5. INTRODUCCION: CENTRO + TARJETAS DE LA DERECHA */
+.sd-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.9fr);
+    align-items: stretch;
+    gap: 14px;
+    min-width: 0;
+}
+
+.sd-portada-central {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: clamp(16px, 1.3vw, 22px);
+}
+
+.sd-sobretitulo {
+    align-self: flex-start;
+    padding: 4px 10px;
+    color: var(--sd-violeta);
+    background: var(--sd-lavanda);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+}
+
+.sd-portada-titulo {
+    margin: 13px 0 10px;
+    color: var(--sd-indigo);
+    font-size: clamp(1.72rem, 2.1vw, 2.12rem);
+    font-weight: 800;
+    line-height: 1.13;
+}
+
+.sd-portada-descripcion {
+    margin: 0;
+    color: var(--sd-secundario);
+    font-size: 0.99rem;
+    line-height: 1.55;
+}
+
+.sd-portada-ilustracion {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 12px auto 16px;
+}
+
+.sd-portada-pie {
+    margin: 14px 0 0;
+    color: var(--sd-secundario);
+    font-size: 0.84rem;
+    text-align: center;
+}
+
+.sd-portada-preguntas {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--sd-borde);
+}
+
+.sd-portada-preguntas .sd-info-titulo {
+    margin-bottom: 12px;
+}
+
+.sd-portada-preguntas-grid {
+    display: grid;
+    gap: 8px;
+}
+
+.sd-portada-pregunta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--sd-blanco);
+    border: 1px solid var(--sd-borde-violeta);
+    border-radius: 10px;
+}
+
+.sd-portada-pregunta span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    min-height: 28px;
+    color: var(--sd-violeta);
+    background: var(--sd-lavanda);
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 800;
+}
+
+.sd-portada-pregunta p {
+    margin: 0;
+    color: var(--sd-texto);
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+/* 6. TARJETAS DERECHAS */
+.sd-intro-derecha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 11px;
+    min-width: 0;
+}
+
+.sd-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: clamp(14px, 1.2vw, 19px);
+    border-width: 1.5px;
+}
+
+.sd-info-matematica {
+    border-color: var(--sd-violeta);
+}
+
+.sd-info-instrucciones {
+    border-color: var(--sd-azul);
+}
+
+.sd-info-experimento {
+    border-color: var(--sd-turquesa);
+}
+
+.sd-info-titulo {
+    margin: 0;
+    color: var(--sd-indigo);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.sd-info-card p {
+    margin: 0;
+    color: var(--sd-secundario);
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+.sd-info-matematica .sd-formula {
+    align-self: center;
+    max-width: 100%;
+    padding: 5px 13px;
+    background: var(--sd-lavanda);
+    border-radius: 999px;
+    font-size: 1.04rem;
+}
+
+.sd-info-ilustracion {
+    display: block;
+    width: 100%;
+    max-width: 290px;
+    max-height: 92px;
+    object-fit: contain;
+    margin: 5px auto 0;
+}
+
+.sd-pasos {
+    list-style: none;
+    counter-reset: sd-paso;
+    margin: 0;
+    padding: 0;
+}
+
+.sd-pasos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 7px 0;
+    color: var(--sd-texto);
+    font-size: 0.96rem;
+}
+
+.sd-pasos li::before {
+    counter-increment: sd-paso;
+    content: counter(sd-paso);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    color: var(--sd-indigo);
+    background: var(--sd-ambar);
+    border-radius: 50%;
+    font-size: 0.83rem;
+    font-weight: 800;
+}
+
+.sd-info-experimento .sd-info-nota {
+    margin-top: 6px;
+    padding: 10px 12px;
+    color: var(--sd-indigo) !important;
+    background: var(--sd-ambar-suave);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.sd-info-experimento .sd-info-nota::before {
+    content: "➜";
+    color: #BD7800;
+    margin-right: 8px;
+}
+
+/* 7. PIE COMPARTIDO */
+.sd-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    /* Banda completa blanca, como el encabezado compartido. */
+    margin: 10px 0 0;
+    padding: 11px clamp(16px, 1.8vw, 32px);
+    background: var(--sd-blanco);
+    border-top: 1px solid #DCE4ED;
+    box-shadow: 0 -2px 8px rgba(11, 35, 69, 0.025);
+}
+
+.sd-footer-bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.sd-footer-titulo,
+.sd-footer-subtitulo {
+    color: #0B2345;
+    font-size: 0.98rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.sd-footer-texto {
+    color: #52677E;
+    font-size: 0.93rem;
+    line-height: 1.4;
+}
+
+.sd-footer-integrantes {
+    align-items: center;
+    text-align: center;
+}
+
+.sd-footer-nombres {
+    white-space: nowrap;
+}
+
+.sd-footer-final {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.sd-footer-anio {
+    color: #52677E;
+    font-size: 0.96rem;
+    font-weight: 750;
+}
+
+/* 8. RESPONSIVE */
+@media (max-width: 1240px) {
+    .sd-footer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .sd-footer-integrantes,
+    .sd-footer-final {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .sd-footer-nombres {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 1180px) {
+    .sd-layout {
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    }
+
+    .sd-intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sd-intro-derecha {
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    .sd-encabezado {
+        padding: 12px 16px;
+    }
+
+    .sd-marca {
+        width: 100%;
+    }
+
+    .sd-marca-etiqueta {
+        font-size: 0.83rem;
+    }
+
+    .sd-titulo-app {
+        font-size: 1.27rem;
+    }
+
+    .sd-acciones-cabecera {
+        margin-left: 0;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .sd-inicio {
+        font-size: 0.98rem;
+        padding: 7px 11px;
+        min-height: 36px;
+    }
+
+    .sd-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px 12px;
+    }
+
+    .sd-laboratorios,
+    .sd-contenido {
+        width: 100%;
+    }
+
+    .sd-portada-titulo {
+        font-size: clamp(1.75rem, 6vw, 2.2rem);
+    }
+
+    .sd-portada-ilustracion {
+        max-width: 360px;
+    }
+
+    .sd-info-card {
+        padding: 16px;
+    }
+
+    .sd-info-titulo {
+        font-size: 1.07rem;
+    }
+
+    .sd-footer {
+        margin: 10px 0 0;
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* BIBLIOTECA MATEMATICA - AZUL SUAVE */
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton {
+    color: #153B63;
+    background: #E8F1FB;
+    border: 1px solid #98B7D8;
+    font-weight: 650;
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+/* Flecha discreta, sin icono de libro */
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton::after {
+    content: "›";
+    display: inline-block;
+    margin-left: 9px;
+    font-size: 1.35em;
+    line-height: 0.7;
+    vertical-align: middle;
+    transition: transform 180ms ease;
+}
+
+/* Hover de Biblioteca */
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton:hover {
+    color: #153B63;
+    background: #D8E9F9;
+    border-color: #719BC5;
+    box-shadow: 0 5px 14px rgba(30, 65, 110, 0.13);
+    transform: translateY(-2px);
+}
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton:hover::after {
+    transform: translateX(3px);
+}
+
+/* INICIO - conserva su color, agrega movimiento */
+
+/* ==========================================
+   HEADER - BOTON INICIO DEFINITIVO
+   ========================================== */
+
+.sd-encabezado #sd-ir-inicio,
+.sd-encabezado #sd-ir-inicio.activo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #294B70;
+    background: #F2F5F8;
+    border: 1px solid #D5DFE9;
+    border-radius: 12px;
+
+    font-weight: 650;
+    box-shadow: none;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.sd-encabezado #sd-ir-inicio:hover,
+.sd-encabezado #sd-ir-inicio.activo:hover {
+    color: #173B63;
+    background: #E4EBF2;
+    border-color: #B8CADA;
+    box-shadow: 0 4px 12px rgba(30, 65, 110, 0.10);
+    transform: translateY(-2px);
+}
+
+.sd-encabezado #sd-ir-inicio .sd-inicio-icono {
+    color: inherit;
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* Accesibilidad y dispositivos tactiles */
+
+.sd-encabezado .sd-conceptos-control .sd-consultar-boton:focus-visible {
+    outline: 3px solid #8CB6DD;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sd-encabezado .sd-conceptos-control .sd-consultar-boton,
+    .sd-encabezado .sd-conceptos-control .sd-consultar-boton::after,
+    .sd-encabezado #sd-ir-inicio {
+        transition: none;
+    }
+}
+
+/* Ocultar barra visual sin desactivar scroll */
+
+html,
+body {
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    /* Chrome y Edge */
+}

@@ -1,0 +1,627 @@
+/* ==========================================================
+   LOTKA–VOLTERRA · SOLO LA PAGINA DEPREDADOR-PRESA
+   Este archivo complementa style.css; no modifica la app global.
+   Dash carga automaticamente los archivos CSS dentro de assets/.
+   ========================================================== */
+
+.lv-pagina {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Titulo e informacion opcional, sin ocupar un bloque alto. */
+.lv-pagina .lv-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.lv-pagina .lv-titulo {
+    margin: 0;
+    font-size: clamp(1.18rem, 1.5vw, 1.4rem);
+    line-height: 1.25;
+}
+
+.lv-pagina .lv-botones-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.lv-pagina .lv-boton-info,
+.lv-pagina .lv-boton-info:hover,
+.lv-pagina .lv-boton-info:focus {
+    background: #eaf3ff;
+    color: #245d91;
+    border: 1px solid #bdd8f2;
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.lv-pagina .lv-boton-info:hover {
+    background: #dcecff;
+}
+
+/* Panel izquierdo 27%; derecha 73% para graficos y lectura. */
+.lv-pagina .lv-distribucion {
+    display: grid;
+    grid-template-columns: minmax(260px, 27fr) minmax(0, 73fr);
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lv-pagina .lv-panel-controles {
+    align-self: stretch;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.lv-pagina .lv-panel-controles>.sd-titulo-tarjeta {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+/* Los controles siempre quedan visibles, uno bajo otro. */
+.lv-pagina .lv-lista-controles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+
+.lv-pagina .lv-control {
+    min-width: 0;
+}
+
+.lv-pagina .lv-control-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.lv-pagina .lv-control-etiqueta {
+    color: var(--sd-texto);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.lv-pagina .lv-control-valor {
+    flex-shrink: 0;
+    color: #245d91;
+    font-size: 0.82rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ajustes acotados a los sliders de esta pagina. */
+.lv-pagina .lv-control .rc-slider {
+    padding: 9px 2px 17px;
+    margin: 0;
+}
+
+.lv-pagina .lv-control .rc-slider-mark-text {
+    color: var(--sd-secundario);
+    font-size: 0.66rem;
+    white-space: nowrap;
+}
+
+.lv-pagina .lv-control .rc-slider-track {
+    background: #38a6cf;
+}
+
+.lv-pagina .lv-control .rc-slider-handle {
+    border-color: #238db8;
+    opacity: 1;
+}
+
+/* El panel derecho llega hasta la misma altura que los controles.
+   El selector ocupa y centra el espacio libre bajo la tarjeta azul. */
+.lv-pagina .lv-panel-derecho {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Dos graficos simultaneos, en paralelo dentro del panel derecho. */
+.lv-pagina .lv-panel-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lv-pagina .lv-tarjeta-grafico {
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 375px;
+    overflow: hidden;
+}
+
+.lv-pagina .lv-tarjeta-grafico>.sd-titulo-tarjeta {
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    line-height: 1.3;
+}
+
+.lv-pagina .lv-grafico {
+    width: 100%;
+    height: clamp(310px, 36vh, 345px);
+    min-height: 0;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+/* Lectura compacta debajo de ambos graficos. */
+.lv-pagina .lv-panel-resultados {
+    padding: 10px 12px;
+    align-self: start;
+}
+
+.lv-pagina .lv-panel-resultados>.sd-titulo-tarjeta {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.lv-pagina .lv-resumen {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr);
+    gap: 12px;
+    align-items: center;
+}
+
+/* Recuadro de equilibrio: blanco, borde discreto, cifras destacadas. */
+.lv-pagina .lv-equilibrio-recuadro {
+    min-width: 340x;
+    padding: 8px 12px;
+    border: 1.5px solid #bdd8f2;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.lv-pagina .lv-equilibrio-titulo {
+    font-size: 0.81rem;
+    line-height: 1.3;
+    font-weight: 750;
+    color: var(--sd-indigo);
+    margin-bottom: 5px;
+}
+
+.lv-pagina .lv-equilibrio-valores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.lv-pagina .lv-equilibrio-metrica {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.lv-pagina .lv-equilibrio-etiqueta {
+    font-size: 0.70rem;
+    color: var(--sd-secundario);
+    white-space: nowrap;
+    line-height: 1.25;
+    min-height: 2.5em;
+}
+
+.lv-pagina .lv-equilibrio-numero {
+    font-size: clamp(1.25rem, 1.5vw, 1.6rem);
+    color: #245d91;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.lv-pagina .lv-interpretacion {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.lv-pagina .lv-panel-resultados .lv-interpretacion p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.35;
+}
+
+.lv-pagina .lv-panel-resultados .lv-interpretacion .lv-sugerencia {
+    color: var(--sd-secundario);
+    font-size: 0.80rem;
+}
+
+/* El modal se dibuja fuera de la pagina; por eso su clase es propia. */
+.lv-modal .modal-content {
+    border: 1px solid #bdd8f2;
+    border-radius: 14px;
+}
+
+.lv-modal .modal-header,
+.lv-modal .modal-footer {
+    border-color: #e2edf9;
+}
+
+.lv-modal .modal-title {
+    color: #1e1b4b;
+    font-size: 1.18rem;
+    font-weight: 750;
+}
+
+.lv-modal .lv-formula-modal {
+    overflow-x: auto;
+    text-align: center;
+    padding: 8px 0 12px;
+}
+
+.lv-modal .lv-boton-cerrar {
+    background: #eaf3ff;
+    border: 1px solid #bdd8f2;
+    color: #245d91;
+    font-weight: 650;
+}
+
+/* Responsive: preservar legibilidad si la pantalla no es amplia. */
+@media (max-width: 1120px) {
+    .lv-pagina .lv-distribucion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .lv-pagina .lv-resumen {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lv-pagina .lv-panel-graficos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lv-pagina .lv-cabecera {
+        align-items: flex-start;
+    }
+
+    .lv-pagina .lv-grafico {
+        height: 360px;
+        min-height: 360px;
+    }
+
+    .lv-pagina .lv-tarjeta-grafico {
+        min-height: 410px;
+    }
+}
+
+/* Ocultar el pie y el boton Cerrar de los modales */
+.lv-modal .modal-footer {
+    display: none;
+}
+
+/* Subir solo las leyendas de ambos graficos */
+#lv-grafico-tiempo .legend,
+#lv-grafico-fases .legend {
+    translate: 0 -14px;
+}
+
+/* ==========================================================
+   SELECTOR DE MODELOS · ETAPA 1
+   Botones independientes, con la misma paleta azul suave del encabezado.
+   Paleta centralizada para editarla mas adelante.
+   ========================================================== */
+.lv-pagina {
+    --lv-modelo-fondo: #eaf3ff;
+    --lv-modelo-borde: #bdd8f2;
+    --lv-modelo-texto: #245d91;
+    --lv-modelo-activo-fondo: #486A80;
+    --lv-modelo-activo-borde: #486A80;
+    --lv-modelo-activo-texto: #FFFFFF;
+    --lv-modelo-aviso-texto: #67778d;
+}
+
+/* La altura de K permanece reservada en ambos modelos.
+   En el clasico, visibility:hidden oculta el control pero no su espacio. */
+.lv-pagina .lv-control-extra {
+    min-width: 0;
+    margin-top: 4px;
+    padding-top: 7px;
+    border-top: 1px solid var(--lv-modelo-borde);
+    transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+/* Selector en la franja inferior, con siluetas a la izquierda
+   y botones alineados a centro. */
+.lv-pagina .lv-selector-modelo {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 4px;
+    transform: translateY(10px);
+    /* Posicion ajustada por la usuaria en F11. */
+}
+
+.lv-pagina .lv-selector-modelo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.lv-pagina .lv-selector-modelo-etiqueta {
+    color: var(--sd-secundario);
+    font-size: 0.78rem;
+    font-weight: 650;
+    margin-right: 5px;
+}
+
+.lv-pagina .lv-modelo-boton,
+.lv-pagina .lv-modelo-boton:focus {
+    background: var(--lv-modelo-fondo);
+    border: 1px solid var(--lv-modelo-borde);
+    border-radius: 9px;
+    color: var(--lv-modelo-texto);
+    box-shadow: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 650;
+    line-height: 1.25;
+    padding: 7px 14px;
+    transition: background-color 300ms ease, border-color 300ms ease,
+        color 300ms ease;
+}
+
+.lv-pagina .lv-modelo-boton:hover {
+    background: var(--lv-modelo-activo-fondo);
+    border-color: var(--lv-modelo-activo-borde);
+    color: var(--lv-modelo-activo-texto);
+}
+
+.lv-pagina .lv-modelo-boton-activo,
+.lv-pagina .lv-modelo-boton-activo:focus,
+.lv-pagina .lv-modelo-boton-activo:hover {
+    background: var(--lv-modelo-activo-fondo);
+    border-color: var(--lv-modelo-activo-borde);
+    color: var(--lv-modelo-activo-texto);
+}
+
+/* Indicador de teclado sin alterar el estado normal. */
+.lv-pagina .lv-modelo-boton:focus-visible {
+    outline: 2px solid #76a7d5;
+    outline-offset: 3px;
+}
+
+/* Reservar la misma franja del aviso en los dos modelos.
+   Sin ella los botones subirian al desaparecer el texto en el clasico. */
+.lv-pagina .lv-modelo-aviso {
+    color: var(--lv-modelo-aviso-texto);
+    font-size: 0.71rem;
+    line-height: 1.3;
+    text-align: center;
+    min-height: 1.3em;
+}
+
+/* ==========================================================
+   TRANSICION ENTRE LOS DOS MODELOS
+   El titulo cambia sin alterar las alturas de las tarjetas.
+   Dos nombres de animacion permiten repetir el efecto en ambos sentidos.
+   ========================================================== */
+/* En la vista amplia F11, reservar el ancho del nombre mas largo.
+   Asi las siluetas y los cuatro botones educativos no se desplazan. */
+@media (min-width: 1600px) {
+    .lv-pagina .lv-titulo {
+        flex: 0 0 560px;
+        white-space: nowrap;
+    }
+}
+
+.lv-pagina .lv-titulo-clasico {
+    animation: lv-entrada-titulo-clasico 320ms ease-out both;
+}
+
+.lv-pagina .lv-titulo-logistico {
+    animation: lv-entrada-titulo-logistico 320ms ease-out both;
+}
+
+@keyframes lv-entrada-titulo-clasico {
+    from {
+        opacity: 0.5;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lv-entrada-titulo-logistico {
+    from {
+        opacity: 0.5;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Evitar animaciones cuando la persona solicita movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+
+    .lv-pagina .lv-titulo-clasico,
+    .lv-pagina .lv-titulo-logistico {
+        animation: none;
+    }
+
+    .lv-pagina .lv-control-extra,
+    .lv-pagina .lv-modelo-boton {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   LOTKA-VOLTERRA - BORDES NEUTROS (OPCION B)
+   No cambia los bordes de las tarjetas internas de poblaciones.
+   ========================================================== */
+.lv-pagina .lv-panel-controles,
+.lv-pagina .lv-tarjeta-grafico,
+.lv-pagina .lv-panel-resultados {
+    border: 1px solid #D9DDE8;
+    border-radius: 16px;
+}
+
+.lv-pagina .lv-equilibrio-recuadro {
+    border: 1px solid #D9DDE8;
+    border-radius: 14px;
+}
+
+/* ==========================================================
+   LOTKA-VOLTERRA - SILUETAS DEL SELECTOR INFERIOR
+   Reutiliza los SVG de la cabecera sin modificar sus estilos.
+   ========================================================== */
+.lv-pagina .lv-selector-modelo-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.lv-pagina .lv-modelo-siluetas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 45px;
+    padding-left: 28px;
+    flex-shrink: 0;
+    pointer-events: none;
+    transform: translateX(20px);
+}
+
+.lv-pagina .lv-modelo-siluetas img {
+    display: block;
+    width: auto;
+    height: 38px;
+    max-width: 90px;
+    object-fit: contain;
+    opacity: 0.75;
+}
+
+.lv-pagina .lv-selector-modelo-fila .lv-selector-modelo-botones {
+    margin-left: auto;
+    justify-content: flex-end;
+}
+
+@media (max-width: 1050px) {
+    .lv-pagina .lv-modelo-siluetas {
+        display: none;
+    }
+}
+
+/* ==========================================================
+   LOTKA-VOLTERRA - TRANSICION SUAVE EN BOTONES
+   Solo controles de esta pagina; no afecta header, portada o SIR.
+   Conserva los colores, posiciones y estados activos existentes.
+   ========================================================== */
+
+/* Botones educativos, selector de modelo, analisis y animacion. */
+.lv-pagina .lv-botones-info button,
+.lv-pagina .lv-selector-modelo-botones button,
+.lv-pagina .lv-modelo-siluetas button,
+.lv-pagina .lv-panel-resultados button {
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease,
+        filter 180ms ease;
+}
+
+/* La elevacion se aplica solo cuando hay mouse o trackpad. */
+@media (hover: hover) and (pointer: fine) {
+
+    .lv-pagina .lv-botones-info button:not(:disabled):hover,
+    .lv-pagina .lv-selector-modelo-botones button:not(:disabled):hover,
+    .lv-pagina .lv-modelo-siluetas button:not(:disabled):hover,
+    .lv-pagina .lv-panel-resultados button:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(30, 65, 110, .15);
+    }
+}
+
+/* Respuesta discreta al presionar, tambien en pantallas tactiles. */
+.lv-pagina .lv-botones-info button:not(:disabled):active,
+.lv-pagina .lv-selector-modelo-botones button:not(:disabled):active,
+.lv-pagina .lv-modelo-siluetas button:not(:disabled):active,
+.lv-pagina .lv-panel-resultados button:not(:disabled):active {
+    transform: translateY(0) scale(.98);
+    box-shadow: 0 2px 6px rgba(30, 65, 110, .10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lv-pagina .lv-botones-info button,
+    .lv-pagina .lv-selector-modelo-botones button,
+    .lv-pagina .lv-modelo-siluetas button,
+    .lv-pagina .lv-panel-resultados button {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   EXTREMO SELECCIONADO - ETIQUETA FLOTANTE SIN ESPACIO EXTRA
+   No cambia la distribucion ni las dimensiones en F11.
+   ========================================================== */
+.lv-pagina .lv-estado-actual {
+    position: relative;
+    overflow: visible;
+}
+
+.lv-pagina .lv-extremo-etiqueta {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: max-content;
+    max-width: min(100%, 350px);
+    padding: 4px 9px;
+    border: 1px solid rgba(176, 190, 209, 0.75);
+    border-radius: 7px;
+    background: rgba(250, 252, 255, 0.94);
+    color: #334155;
+    box-shadow: 0 3px 10px rgba(30, 50, 85, 0.10);
+    font-size: 0.68rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+}
